@@ -1,0 +1,37 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.STD_LOGIC_UNSIGNED.ALL;
+
+entity lab2 is
+    Port ( 
+        A : in  STD_LOGIC_VECTOR (3 downto 0);
+        B : in  STD_LOGIC_VECTOR (3 downto 0);
+        G : out STD_LOGIC; -- A > B
+        L : out STD_LOGIC; -- A < B
+        E : out STD_LOGIC  -- A = B
+    );
+end lab2;
+
+-- Khai báo Architecture kiểu Behavioral (Hành vi)
+architecture Behavioral of lab2 is
+begin
+    -- Process sẽ chạy mỗi khi A hoặc B thay đổi
+    process(A, B)
+    begin
+        -- 1. Đặt giá trị mặc định (Rất quan trọng để tránh lỗi Latch)
+        G <= '0';
+        L <= '0';
+        E <= '0';
+
+        -- 2. Kiểm tra các điều kiện
+        if (A > B) then
+            G <= '1'; -- Chỉ bật đèn G, các đèn khác giữ nguyên (là 0)
+        elsif (A < B) then
+            L <= '1';
+        else
+            -- Nếu không lớn hơn, không nhỏ hơn thì chắc chắn là bằng nhau
+            E <= '1';
+        end if;
+    end process;
+
+end Behavioral;
